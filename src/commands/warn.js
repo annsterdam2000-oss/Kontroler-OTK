@@ -30,6 +30,6 @@ export async function execute(interaction) {
 
   await interaction.reply({
     content: `**Предупреждение №${id} зарегистрировано.**\nУчастник: <@${user.id}>\nМодератор: <@${interaction.user.id}>\nПричина: ${reason}`,
-    allowedMentions: { users: [user.id] },
+    allowedMentions: { parse: [], users: [user.id] },
   });
 }
