@@ -1,0 +1,19 @@
+{
+  "name": "kontroler-otk",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Модульный Discord-бот для модерации и администрирования серверов.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "deploy": "node src/deploy-commands.js"
+  },
+  "engines": {
+    "node": ">=20.18.0"
+  },
+  "dependencies": {
+    "discord.js": "^14.19.3",
+    "dotenv": "^16.4.7"
+  }
+}
