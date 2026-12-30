@@ -5,15 +5,15 @@ export const data = new SlashCommandBuilder()
   .setName('warn')
   .setDescription('Выдать участнику предупреждение.')
   .setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
-  .addUserOption((option) => option.setName('участник').setDescription('Кому выдать предупреждение').setRequired(true))
-  .addStringOption((option) => option.setName('причина').setDescription('Причина предупреждения').setMaxLength(500).setRequired(true));
+  .addUserOption((option) => option.setName('member').setDescription('Кому выдать предупреждение').setRequired(true))
+  .addStringOption((option) => option.setName('reason').setDescription('Причина предупреждения').setMaxLength(500).setRequired(true));
 
 export async function execute(interaction) {
   if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageMessages)) {
     return interaction.reply({ content: 'Недостаточно прав: требуется «Управление сообщениями».', ephemeral: true });
   }
-  const user = interaction.options.getUser('участник', true);
-  const reason = interaction.options.getString('причина', true).trim();
+  const user = interaction.options.getUser('member', true);
+  const reason = interaction.options.getString('reason', true).trim();
   if (user.bot) {
     return interaction.reply({ content: 'Нельзя выдать предупреждение боту.', ephemeral: true });
   }
